@@ -20,20 +20,20 @@
 </head>
 <body>
 
-  <div class="rating-div" hidden>
+  <div class="rating-div">
     <div class="icon"><img src="images/icon-star.svg" alt="star icon"></div>
     <h1>How did we do?</h1>
     <p>
       Please let us know how we did with your support<br> request. All feedback is appreciated
       to help us<br> improve our offering!
     </p>
-    <div class="ratings"><button class="rating">1</button> <button class="rating">2</button> 
-      <button class="rating">3</button> <button class="rating">4</button> <button class="rating">5</button>
+    <div class="ratings"><button class="rating" id="r1">1</button> <button class="rating" id="r2">2</button> 
+      <button class="rating" id="r3">3</button> <button class="rating" id="r4">4</button> <button class="rating" id="r5">5</button>
     </div>
     <button class="submit">SUBMIT</button>
   </div>
 
-  <div class="thkyou-div">
+  <div class="thkyou-div" hidden>
     <img src="images/illustration-thank-you.svg" alt="phone rating drawing">
     <div class="show-rating">You selected <span id="complete"></span> out of 5</div>
     <h1>Thank you!</h1>
@@ -44,8 +44,38 @@
   </div>
 
   <script>
-    spanEl = document.getElementById("complete")
-    submitBtn = document.querySelector('.submit')
+    let alreadySel = false
+    const pageOne = document.querySelector('.rating-div')
+    const pageTwo = document.querySelector('.thkyou-div')
+    const spanEl = document.getElementById("complete")
+    const submitBtn = document.querySelector('.submit')
+    let selected;
+    document.querySelectorAll(".rating").forEach(rate => 
+      (rate.addEventListener("click", () => {
+        if (selected.classList === "rating" && !alreadySel) {
+          selected = document.getElementById(rate.dataset.target)
+          selected.classList.toggle("rating-selected")
+          alreadySel = true
+        } else if (selected.classList === "rating" && alreadySel) {
+          selected.classList.toggle("rating")
+          selected = document.getElementById(rate.dataset.target)
+          selected.classList.toggle("rating-selected")
+          alreadySel = true
+        } else {
+          selected.classList.toggle("rating")
+          alreadySel = false
+        }
+      }
+      ))
+    )
+    submitBtn.addEventListener("click", (() => {
+      if (alreadySel) {
+        spanEl.textContent = selected.textContent
+        pageOne.hidden = !pageOne.hidden
+        pageTwo.hidden = pageOne.hidden 
+          ? !pageTwo.hidden : pageTwo.hidden
+      }
+    }))
   </script>
   <footer class="attribution">
     Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>. 

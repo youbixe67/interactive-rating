@@ -63,20 +63,26 @@ h1 {
   justify-content: space-between;
   margin: 2rem 0;
 }
-.rating {
-  color: hsl(217, 12%, 63%);
+.rating-selected, .rating {
   border-radius: 50%;
   border: none;
   width: 3rem;
   height: 3rem;
+}
+.rating-selected {
+  color: black;
+  background-color: white;
+}
+.rating {
+  color: hsl(217, 12%, 63%);
   background-color: hsl(213, 19%, 18%);
 }
-.rating:hover, .submit:hover {
+.rating:hover, .rating-selected:hover, .submit:hover {
   color: black;
   background-color: hsl(25, 97%, 53%);
   cursor: pointer;
 }
-.rating:active {
+.rating:active, .rating-selected:active {
   color: black;
   background-color: white;
 }
