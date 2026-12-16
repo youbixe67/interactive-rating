@@ -35,16 +35,17 @@
 
   <div class="thkyou-div">
     <img src="images/illustration-thank-you.svg" alt="phone rating drawing">
-    You selected <span id="complete"></span> out of 5
+    <div class="show-rating">You selected <span id="complete"></span> out of 5</div>
     <h1>Thank you!</h1>
     <p class="ty-text">
-      We appreciate you taking the time to give a rating. If you ever need more support,
-      don't hesitate to get in touch!
+      We appreciate you taking the time to give a rating.<br> If you ever need more support,
+      don't hesitate to<br> get in touch!
     </p>
   </div>
 
   <script>
-    
+    spanEl = document.getElementById("complete")
+    submitBtn = document.querySelector('.submit')
   </script>
   <footer class="attribution">
     Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>. 
