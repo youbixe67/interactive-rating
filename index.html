@@ -49,31 +49,31 @@
     const pageTwo = document.querySelector('.thkyou-div')
     const spanEl = document.getElementById("complete")
     const submitBtn = document.querySelector('.submit')
-    let selected;
+    let grade = 0
     document.querySelectorAll(".rating").forEach(rate => 
       (rate.addEventListener("click", () => {
-        if (selected.classList === "rating" && !alreadySel) {
-          selected = document.getElementById(rate.dataset.target)
-          selected.classList.toggle("rating-selected")
+        if (rate.classList.contains("rating") && !alreadySel) {
+          rate.classList.toggle("activate")
+          grade = parseInt(rate.textContent)
           alreadySel = true
-        } else if (selected.classList === "rating" && alreadySel) {
-          selected.classList.toggle("rating")
-          selected = document.getElementById(rate.dataset.target)
-          selected.classList.toggle("rating-selected")
+        } else if (rate.classList.contains("rating") && alreadySel) {
+          const before = document.querySelector(".activate")
+          before.classList.toggle("rating")
+          rate.classList.toggle("activate")
+          grade = parseInt(rate.textContent)
           alreadySel = true
         } else {
-          selected.classList.toggle("rating")
+          rate.classList.toggle("rating")
           alreadySel = false
         }
-      }
-      ))
+      }))
     )
     submitBtn.addEventListener("click", (() => {
+      console.log(alreadySel)
       if (alreadySel) {
-        spanEl.textContent = selected.textContent
+        spanEl.textContent = grade
         pageOne.hidden = !pageOne.hidden
-        pageTwo.hidden = pageOne.hidden 
-          ? !pageTwo.hidden : pageTwo.hidden
+        pageTwo.hidden = !pageTwo.hidden 
       }
     }))
   </script>
